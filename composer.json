@@ -1,0 +1,15 @@
+{
+  "name": "thelia/pay-on-account-module",
+  "description": "Payment on account for Thelia: the customer orders now and pays the shop later, within the credit granted by their trade terms.",
+  "license": "GPL-3.0-or-later",
+  "type": "thelia-module",
+  "require": {
+    "thelia/installer": "^1.6"
+  },
+  "conflict": {
+    "thelia/core": "<3.5.0"
+  },
+  "extra": {
+    "installer-name": "PayOnAccount"
+  }
+}
