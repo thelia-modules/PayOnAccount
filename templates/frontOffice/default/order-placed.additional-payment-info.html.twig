@@ -1,0 +1,9 @@
+{#
+    When an order paid on account is due, on the confirmation page of a Twig theme (theme hook
+    order-placed.additional-payment-info). A theme words it its own way with
+    modules/PayOnAccount/order-placed.additional-payment-info.html.twig in its folder.
+
+    order       the order placed
+    reminder    the sentence, translated: the due date, or the payment delay of the trade terms
+#}
+<p class="PayOnAccountReminder">{{ reminder }}</p>
