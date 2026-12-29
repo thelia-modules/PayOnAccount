@@ -52,6 +52,14 @@ final class OrderPlacedThemeHookTest extends PayOnAccountTestCase
         self::assertStringContainsString('Payment due at the end of the month', $this->render($this->orderOnAccount($customer, '77.77')));
     }
 
+    public function testADelayOfNoDayIsPaidOnReceiptOfTheInvoice(): void
+    {
+        $customer = $this->customer();
+        $this->assignTo($this->terms('no-delay', ['CreditLimit' => '1234.56', 'PaymentDelayDays' => 0]), $customer);
+
+        self::assertStringContainsString('Payment due on receipt of the invoice', $this->render($this->orderOnAccount($customer, '77.77')));
+    }
+
     public function testTheReminderGivesTheDueDateOnceTheCoreKnowsIt(): void
     {
         $customer = $this->creditCustomer('1234.56');

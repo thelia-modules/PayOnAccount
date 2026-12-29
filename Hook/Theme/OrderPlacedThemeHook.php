@@ -100,6 +100,7 @@ final readonly class OrderPlacedThemeHook implements ThemeHookInterface
         $message = match (true) {
             $endOfMonth && 0 === $decision->paymentDelayDays => 'Payment due at the end of the month',
             $endOfMonth => 'Payment due %days% days end of month',
+            0 === $decision->paymentDelayDays => 'Payment due on receipt of the invoice',
             default => 'Payment due %days% days from the invoice date',
         };
 

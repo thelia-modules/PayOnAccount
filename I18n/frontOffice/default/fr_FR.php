@@ -17,4 +17,5 @@ return [
     'Payment due %days% days from the invoice date' => 'Paiement dû %days% jours après la date de facture',
     'Payment due %days% days end of month' => 'Paiement à %days% jours fin de mois',
     'Payment due at the end of the month' => 'Paiement à la fin du mois',
+    'Payment due on receipt of the invoice' => 'Paiement à réception de la facture',
 ];

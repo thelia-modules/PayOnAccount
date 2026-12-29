@@ -17,4 +17,5 @@ return [
     'Payment due %days% days from the invoice date' => 'Payment due %days% days from the invoice date',
     'Payment due %days% days end of month' => 'Payment due %days% days end of month',
     'Payment due at the end of the month' => 'Payment due at the end of the month',
+    'Payment due on receipt of the invoice' => 'Payment due on receipt of the invoice',
 ];
