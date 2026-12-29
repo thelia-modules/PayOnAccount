@@ -8,7 +8,7 @@ Nothing is taken when the order is placed and the order stays unpaid, as with a 
 - **The outstanding.** The core flags the order as outstanding when it is placed with this module, and counts it until it is settled.
 - **The due date.** The core calculates it when the order is invoiced, from the payment delay of the terms.
 
-The confirmation page of the front office reminds the buyer when payment is due (the date when it is known, otherwise "30 days from the invoice date" or "from the end of the month"). It never shows an amount, a limit or an outstanding.
+The confirmation page of the front office reminds the buyer when payment is due (the date when it is known, otherwise "30 days from the invoice date" or "30 days end of month"). It never shows an amount, a limit or an outstanding.
 
 ## Installation
 

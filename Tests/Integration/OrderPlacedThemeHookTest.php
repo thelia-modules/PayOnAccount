@@ -39,8 +39,17 @@ final class OrderPlacedThemeHookTest extends PayOnAccountTestCase
 
         $html = $this->render($this->orderOnAccount($customer, '77.77'));
 
-        self::assertStringContainsString('Payment due 30 days from the end of the month of the invoice date', $html);
+        // The core adds the delay to the invoice date, then goes to the end of the month.
+        self::assertStringContainsString('Payment due 30 days end of month', $html);
         $this->assertNoFigure($html);
+    }
+
+    public function testADelayOfNoDayAtTheEndOfTheMonthNamesNoDay(): void
+    {
+        $customer = $this->customer();
+        $this->assignTo($this->terms('no-delay', ['CreditLimit' => '1234.56', 'PaymentDelayDays' => 0, 'PaymentDelayStart' => 'end_of_month']), $customer);
+
+        self::assertStringContainsString('Payment due at the end of the month', $this->render($this->orderOnAccount($customer, '77.77')));
     }
 
     public function testTheReminderGivesTheDueDateOnceTheCoreKnowsIt(): void

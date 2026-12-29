@@ -96,9 +96,12 @@ final readonly class OrderPlacedThemeHook implements ThemeHookInterface
             return null;
         }
 
-        $message = PaymentDelayStart::EndOfMonth === $decision->paymentDelayStart
-            ? 'Payment due %days% days from the end of the month of the invoice date'
-            : 'Payment due %days% days from the invoice date';
+        $endOfMonth = PaymentDelayStart::EndOfMonth === $decision->paymentDelayStart;
+        $message = match (true) {
+            $endOfMonth && 0 === $decision->paymentDelayDays => 'Payment due at the end of the month',
+            $endOfMonth => 'Payment due %days% days end of month',
+            default => 'Payment due %days% days from the invoice date',
+        };
 
         return $this->translator->trans($message, ['%days%' => $decision->paymentDelayDays], self::DOMAIN, $locale);
     }

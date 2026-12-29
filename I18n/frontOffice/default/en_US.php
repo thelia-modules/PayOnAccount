@@ -15,5 +15,6 @@ declare(strict_types=1);
 return [
     'Payment due on %date%' => 'Payment due on %date%',
     'Payment due %days% days from the invoice date' => 'Payment due %days% days from the invoice date',
-    'Payment due %days% days from the end of the month of the invoice date' => 'Payment due %days% days from the end of the month of the invoice date',
+    'Payment due %days% days end of month' => 'Payment due %days% days end of month',
+    'Payment due at the end of the month' => 'Payment due at the end of the month',
 ];
